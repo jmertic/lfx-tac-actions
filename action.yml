@@ -57,8 +57,8 @@ inputs:
     description: "Run updateartwork"
     required: false
     default: 'false'
-  checkcommitteeurls:
-    description: "Run checkcommitteeurls"
+  checkcommitteeurl:
+    description: "Run checkcommitteeurl"
     required: false
     default: 'false'
 runs:
@@ -138,8 +138,8 @@ runs:
     if: inputs.updateartwork == 'true' && inputs.slug != ''
     run: |
       updateartwork --slug ${{ inputs.slug }} -l INFO
-  - name: Run checkcommitteeurls
-    if: inputs.checkcommitteeurls == 'true'
+  - name: Run checkcommitteeurl
+    if: inputs.checkcommitteeurl == 'true'
     shell: bash
     env:
       GITHUB_TOKEN: ${{ env.token }}
@@ -148,7 +148,7 @@ runs:
       if [ -n "${{ inputs.tac_gh_repo_url }}" ]; then
         EXTRA_FLAGS="--create-issue-in ${{ inputs.tac_gh_repo_url }}"
       fi
-      lfx-tac-check-urls \
+      checkcommitteeurl \
           --project-url "${{ inputs.tac_agenda_gh_project_url }}" \
           --token "${{ inputs.github_token }}"
           $EXTRA_FLAGS
