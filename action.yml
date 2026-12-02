@@ -150,7 +150,6 @@ runs:
       fi
       checkcommitteeurl \
           --project-url "${{ inputs.tac_agenda_gh_project_url }}" \
-          --token "${{ inputs.github_token }}"
           $EXTRA_FLAGS
   - name: Get current date
     id: date

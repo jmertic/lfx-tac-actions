@@ -207,7 +207,7 @@ def main() -> int:
 
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
-        logger.error("GitHub token must be provided via --token or GITHUB_TOKEN environment variable.")
+        logger.error("GitHub token must be provided via GITHUB_TOKEN environment variable.")
         return 1
 
 
