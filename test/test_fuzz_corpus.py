@@ -61,14 +61,20 @@ class TestFuzzCorpus(unittest.TestCase):
             b"[]",
             b"{}",
             b"---\n---\n",
-            b'{"content": {"title": "K8s", "url": "b.", "labels": [{"field": {"name": "P URL"}, "text": "rg/"}]}}',
             b"<svg xmlns='http://www.w3.org/2000/svg'/>",
+            b'{"content": {"title": "K8s", "url": "b.", "labels": [{"field": {"name": "P URL"}, "text": "rg/"}]}}',
+            b'{"content": null}',
+            b'{"content": "not-a-dict"}',
+            b'{"content": {"labels": null}}',
+            b'{"content": {"labels": {"nodes": "not-a-list"}}}',
+            b'{"content": {"labels": [{"name": "2-annual-review"}]}, "fieldValues": null}',
+            b'{"content": {"labels": [{"name": "2-annual-review"}]}, "fieldValues": {"nodes": "not-a-list"}}',
+            b'{"content": {"labels": [{"name": "2-annual-review"}]}, "fieldValues": {"nodes": [null, {"field": {"name": "PCC TSC Committee URL"}, "text": 123}]}}',
         ]
         for mod in targets:
             for payload in edge_cases:
                 with self.subTest(target=mod.__name__, payload=payload):
                     mod.TestOneInput(payload)
-
 
 if __name__ == "__main__":
     unittest.main()
