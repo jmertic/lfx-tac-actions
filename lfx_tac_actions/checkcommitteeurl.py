@@ -103,7 +103,12 @@ def _audit_single_item(item: dict) -> dict | None:
     if not isinstance(content, dict):
         return None
     raw_labels = content.get("labels")
-    labels_data = raw_labels.get("nodes", []) if isinstance(raw_labels, dict) else []
+    if isinstance(raw_labels, dict):
+        labels_data = raw_labels.get("nodes", [])
+    elif isinstance(raw_labels, list):
+        labels_data = raw_labels
+    else:
+        labels_data = []
     if not isinstance(labels_data, list):
         labels_data = []
     label_names = [
@@ -120,28 +125,13 @@ def _audit_single_item(item: dict) -> dict | None:
     logger.info(f"Checking {title}")
 
     committee_url = _extract_field_text(item, TARGET_FIELD_NAME)
-
-def _audit_single_item(item: dict) -> dict | None:
-    """Audits an individual project item and returns missing record dict if invalid."""
-    content = item.get("content") or {}
-    labels_data = content.get("labels", {}).get("nodes", [])
-    label_names = [label.get("name", "") for label in labels_data]
-
-    if not any(TARGET_LABEL_SUBSTRING in name for name in label_names):
-        return None
-
-    title = content.get("title", "Untitled Project")
-    url = content.get("url", "")
-    logger.info(f"Checking {title}")
-
-    committee_url = _extract_field_text(item, TARGET_FIELD_NAME)
     if not committee_url or not committee_url.strip():
         logger.warning("Project '%s' is missing '%s'", title, TARGET_FIELD_NAME)
         return {"title": title, "url": url}
 
     logger.info(f"{TARGET_FIELD_NAME} set to {committee_url}")
-    return None
 
+    return None
 
 def audit_project(org: str, project_number: int, token: str) -> list:
     query = """
