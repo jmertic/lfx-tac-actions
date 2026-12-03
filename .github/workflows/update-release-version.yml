@@ -93,7 +93,7 @@ jobs:
               const replacement = `uses: \({fullRepo}@\){sha} # ${tagName}`;
 
               readme = readme.replace(regex, replacement);
-              console.log(`Updated ${fullRepo} to ${sha} (# ${tagName})`);
+              console.log(`Updated \({fullRepo} to\){sha} (# ${tagName})`);
             }
 
             fs.writeFileSync('README.md', readme);
