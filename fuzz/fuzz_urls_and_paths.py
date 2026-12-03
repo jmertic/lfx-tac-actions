@@ -13,8 +13,7 @@ with atheris.instrument_imports():
 
 
 def TestOneInput(data: bytes) -> None:
-    fdp = atheris.FuzzedDataProvider(data)
-    text = fdp.ConsumeUnicodeNoSurrogates(1024)
+    text = data.decode("utf-8", errors="ignore")
     if not text:
         return
 

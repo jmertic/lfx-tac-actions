@@ -16,14 +16,13 @@ with atheris.instrument_imports():
 
 
 def TestOneInput(data: bytes) -> None:
-    fdp = atheris.FuzzedDataProvider(data)
-    raw = fdp.ConsumeUnicodeNoSurrogates(4096)
+    raw = data.decode("utf-8", errors="ignore")
     if not raw:
         return
 
     try:
         payload = json.loads(raw)
-    except Exception:
+    except (json.JSONDecodeError, ValueError):
         return
 
     if isinstance(payload, list):

@@ -10,29 +10,10 @@ import types
 import unittest
 
 
-class _FuzzedDataProviderStub:
-    def __init__(self, data: bytes):
-        self._data = data
-        self._pos = 0
-
-    def ConsumeBool(self) -> bool:
-        if self._pos >= len(self._data):
-            return False
-        val = bool(self._data[self._pos] & 1)
-        self._pos += 1
-        return val
-
-    def ConsumeUnicodeNoSurrogates(self, max_length: int) -> str:
-        chunk = self._data[self._pos : self._pos + max_length]
-        self._pos += len(chunk)
-        return chunk.decode("utf-8", errors="ignore")
-
-
 def _load_fuzz_module(module_name: str):
     if "atheris" not in sys.modules:
         stub = types.ModuleType("atheris")
         stub.instrument_imports = contextlib.nullcontext
-        stub.FuzzedDataProvider = _FuzzedDataProviderStub
         stub.Setup = lambda *args, **kwargs: None
         stub.Fuzz = lambda *args, **kwargs: None
         sys.modules["atheris"] = stub
@@ -75,12 +56,12 @@ class TestFuzzCorpus(unittest.TestCase):
         ]
         edge_cases = [
             b"",
-            b"\x00",
-            b"\x01../etc/passwd",
-            b"\x00[]",
-            b"\x00{}",
-            b"\x01---\n---\n",
-            b"\x00<svg/>",
+            b"   ",
+            b"../etc/passwd",
+            b"[]",
+            b"{}",
+            b"---\n---\n",
+            b"<svg xmlns='http://www.w3.org/2000/svg'/>",
         ]
         for mod in targets:
             for payload in edge_cases:
