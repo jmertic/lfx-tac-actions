@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 import atheris
 
 with atheris.instrument_imports():
+    import cairocffi
     import cairosvg
     import frontmatter
     import yaml
@@ -21,7 +22,7 @@ def TestOneInput(data: bytes) -> None:
     if stripped.startswith("<"):
         try:
             cairosvg.svg2png(bytestring=raw.encode("utf-8"), unsafe=False)
-        except (ET.ParseError, ValueError, TypeError, KeyError, OSError):
+        except (cairocffi.CairoError, ET.ParseError, ValueError, TypeError, KeyError, OSError):
             pass
     else:
         try:
