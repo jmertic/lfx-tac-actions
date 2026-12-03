@@ -61,6 +61,7 @@ class TestFuzzCorpus(unittest.TestCase):
             b"[]",
             b"{}",
             b"---\n---\n",
+            b'{"content": {"title": "K8s", "url": "b.", "labels": [{"field": {"name": "P URL"}, "text": "rg/"}]}}',
             b"<svg xmlns='http://www.w3.org/2000/svg'/>",
         ]
         for mod in targets:
