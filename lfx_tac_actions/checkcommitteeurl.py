@@ -78,23 +78,50 @@ def create_github_issue(token: str, repo: str, title: str, body: str) -> None:
 
 def _extract_field_text(item: dict, field_name: str) -> str | None:
     """Extracts text content for a specific ProjectV2 field."""
-    for val in item.get("fieldValues", {}).get("nodes", []):
-        if val.get("field", {}).get("name") == field_name:
-            return val.get("text")
+    if not isinstance(item, dict):
+        return None
+    field_values = item.get("fieldValues")
+    if not isinstance(field_values, dict):
+        return None
+    nodes = field_values.get("nodes")
+    if not isinstance(nodes, list):
+        return None
+    for val in nodes:
+        if not isinstance(val, dict):
+            continue
+        field = val.get("field")
+        if isinstance(field, dict) and field.get("name") == field_name:
+            text = val.get("text")
+            return text if isinstance(text, str) else None
     return None
-
 
 def _audit_single_item(item: dict) -> dict | None:
     """Audits an individual project item and returns missing record dict if invalid."""
-    content = item.get("content") or {}
-    labels_data = content.get("labels", {}).get("nodes", [])
-    label_names = [label.get("name", "") for label in labels_data]
+    if not isinstance(item, dict):
+        return None
+    content = item.get("content")
+    if not isinstance(content, dict):
+        return None
+    raw_labels = content.get("labels")
+    if isinstance(raw_labels, dict):
+        labels_data = raw_labels.get("nodes", [])
+    elif isinstance(raw_labels, list):
+        labels_data = raw_labels
+    else:
+        labels_data = []
+    if not isinstance(labels_data, list):
+        labels_data = []
+    label_names = [
+        label.get("name", "")
+        for label in labels_data
+        if isinstance(label, dict) and isinstance(label.get("name", ""), str)
+    ]
 
     if not any(TARGET_LABEL_SUBSTRING in name for name in label_names):
         return None
 
-    title = content.get("title", "Untitled Project")
-    url = content.get("url", "")
+    title = content.get("title") or "Untitled Project"
+    url = content.get("url") or ""
     logger.info(f"Checking {title}")
 
     committee_url = _extract_field_text(item, TARGET_FIELD_NAME)
@@ -103,8 +130,8 @@ def _audit_single_item(item: dict) -> dict | None:
         return {"title": title, "url": url}
 
     logger.info(f"{TARGET_FIELD_NAME} set to {committee_url}")
-    return None
 
+    return None
 
 def audit_project(org: str, project_number: int, token: str) -> list:
     query = """

@@ -3,29 +3,31 @@
 # SPDX-License-Identifier: Apache-2.0
 
 import sys
+import xml.etree.ElementTree as ET
 import atheris
 
 with atheris.instrument_imports():
+    import cairocffi
     import cairosvg
     import frontmatter
+    import yaml
 
 
 def TestOneInput(data: bytes) -> None:
-    fdp = atheris.FuzzedDataProvider(data)
-    mode = fdp.ConsumeBool()
-    raw = fdp.ConsumeUnicodeNoSurrogates(4096)
-    if not raw:
+    raw = data.decode("utf-8", errors="ignore")
+    stripped = raw.lstrip()
+    if not stripped:
         return
 
-    if mode:
+    if stripped.startswith("<"):
         try:
-            frontmatter.loads(raw)
-        except Exception:
+            cairosvg.svg2png(bytestring=raw.encode("utf-8"), unsafe=False)
+        except (cairocffi.CairoError, ET.ParseError, ValueError, TypeError, KeyError, OSError):
             pass
     else:
         try:
-            cairosvg.svg2png(bytestring=raw.encode("utf-8"), unsafe=False)
-        except Exception:
+            frontmatter.loads(raw)
+        except (yaml.YAMLError, ValueError, TypeError):
             pass
 
 
@@ -36,4 +38,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
