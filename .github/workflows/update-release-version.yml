@@ -46,7 +46,7 @@ jobs:
 
           # Debug logging
           echo "Processing Tag: ${RAW_TAG}, Version: ${VERSION}, SHA: ${SHA}"
-  
+
       - name: Update pyproject.toml
         run: |
           sed -i "s/^version = .*/version = \"${{ steps.meta.outputs.VERSION }}\"/" pyproject.toml
