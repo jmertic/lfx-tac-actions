@@ -22,7 +22,15 @@ def TestOneInput(data: bytes) -> None:
     if stripped.startswith("<"):
         try:
             cairosvg.svg2png(bytestring=raw.encode("utf-8"), unsafe=False)
-        except (cairocffi.CairoError, ET.ParseError, ValueError, TypeError, KeyError, OSError):
+        except (
+            cairocffi.CairoError,
+            ET.ParseError,
+            OverflowError,
+            ValueError,
+            TypeError,
+            KeyError,
+            OSError,
+        ):
             pass
     else:
         try:

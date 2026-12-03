@@ -34,8 +34,13 @@ jobs:
         poetry install --with test
         poetry run coverage run --branch -m unittest discover -b
         poetry run coverage xml
+    - name: Check SonarCloud token availability
+      id: sonar
+      env:
+        HAS_TOKEN: ${{ secrets.SONAR_TOKEN != '' }}
+      run: echo "available=$HAS_TOKEN" >> "$GITHUB_OUTPUT"
     - name: SonarCloud Scan
-      if: env.SONAR_TOKEN != ''
+      if: steps.sonar.outputs.available == 'true'
       uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # 8.5.1
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
