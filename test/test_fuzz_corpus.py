@@ -63,6 +63,7 @@ class TestFuzzCorpus(unittest.TestCase):
             b"---\n---\n",
             b"<svg xmlns='http://www.w3.org/2000/svg'/>",
             b'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="-64"><rect fill="#0086FF"/></svg>',
+            b'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="222222222222222222222222222222222224"><rect fill="#0086FF"/></svg>',
             b'{"content": {"title": "K8s", "url": "b.", "labels": [{"field": {"name": "P URL"}, "text": "rg/"}]}}',
             b'{"content": null}',
             b'{"content": "not-a-dict"}',
