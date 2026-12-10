@@ -85,6 +85,7 @@ def main(args=None):
                     cairosvg.svg2png(
                         url=str(logo_path),
                         write_to=str(logo_path.with_suffix(".png")),
+                        output_width=2000,
                         unsafe=True
                     )
         except Exception as e:
