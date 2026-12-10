@@ -120,7 +120,15 @@ class TestUpdateArtworkMain(unittest.TestCase):
 
         self.assertTrue((self.projects_dir / "proj-svg" / "primary" / "color" / "proj-svg-primary-color.svg").exists())
         self.assertTrue((self.projects_dir / "proj-png" / "primary" / "color" / "proj-png-primary-color.png").exists())
-        mock_svg2png.assert_called_once()
+        expected_svg = self.projects_dir / "proj-svg" / "primary" / "color" / "proj-svg-primary-color.svg"
+        self.assertTrue(expected_svg.exists())
+        self.assertTrue((self.projects_dir / "proj-png" / "primary" / "color" / "proj-png-primary-color.png").exists())
+        mock_svg2png.assert_called_once_with(
+            url=str(expected_svg),
+            write_to=str(expected_svg.with_suffix(".png")),
+            output_width=2000,
+            unsafe=True,
+        )
 
         readme_content = (self.projects_dir / "proj-svg" / "README.md").read_text(encoding="utf-8")
         self.assertIn("Project SVG", readme_content)
