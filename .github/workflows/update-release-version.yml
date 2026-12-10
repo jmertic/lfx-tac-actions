@@ -16,13 +16,6 @@ jobs:
       actions: write
 
     steps:
-      - name: Generate App Token
-        id: app-token
-        uses: actions/create-github-app-token@1b10c78a004841b00a5e1a2a98284f536039be1e # v2.1.4
-        with:
-          app-id: ${{ secrets.APP_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -121,7 +114,7 @@ jobs:
         shell: bash
         if: steps.cpr.outputs.pull-request-number != ''
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
         run: |
           ALLOW_MERGE=$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.allow_auto_merge')
