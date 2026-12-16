@@ -49,6 +49,9 @@ As a fallback, you can use the built in `GITHUB_TOKEN`. You have to review the p
 > [!NOTE]
 > `updatetacagendaitems` does not work with `GITHUB_TOKEN`; you must use a GitHub App or Personal Access Token (PAT).
 
+> [!NOTE]
+> This action uses `sign-commits: true` by default to satisfy repository rulesets that require verified commit signatures. **GitHub only signs commits created via the API when authenticated with a bot token** (`GITHUB_TOKEN` or a GitHub App installation token). Personal Access Tokens (PATs) will create unsigned commits and fail push checks if commit signing is enforced.
+
 ### Workflows
 
 #### `updatedatafromlfx.yml`

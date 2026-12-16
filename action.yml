@@ -167,6 +167,7 @@ runs:
       commit-message: Update Data Sources from LFX
       signoff: true
       delete-branch: true
+      sign-commits: true
   - name: Enable Pull Request Automerge
     if: steps.cpr.outputs.pull-request-number != ''
     shell: bash
